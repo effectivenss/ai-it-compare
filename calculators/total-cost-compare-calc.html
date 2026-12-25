@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기기·구독 총 유지비 비교 계산기 (1~5년) | 스펙인사이트</title>
+  <meta name="description" content="A안과 B안의 초기 기기값, 월 구독·렌탈료, 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴 프리셋 포함.">
+  <meta name="author" content="스펙인사이트 편집부">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://effectivenss.github.io/ai-it-compare/calculators/total-cost-compare-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="스펙인사이트">
+  <meta property="og:title" content="기기·구독 총 유지비 비교 계산기 (1~5년) | 스펙인사이트">
+  <meta property="og:description" content="A안과 B안의 기기값·구독료·소모품 교체비를 넣으면 총비용, 월평균, 차액과 유리한 쪽을 바로 계산합니다.">
+  <meta property="og:url" content="https://effectivenss.github.io/ai-it-compare/calculators/total-cost-compare-calc.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="theme-color" content="#1f2328">
+  <meta name="google-site-verification" content="13_F6ZP65KHxooLpG4L6LARoBh_chVT1f3G2mFMMhLw" />
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page-calc">
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">스</span>
+      <span class="brand-text"><strong>스펙인사이트</strong><small>AI 툴·SaaS·IT 기기·가전 스펙 비교</small></span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html#categories">카테고리</a>
+      <a href="total-cost-compare-calc.html" aria-current="page">계산기</a>
+      <a href="../about.html">소개</a>
+      <a class="nav-contact" href="../contact.html">광고·제휴 문의</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <section class="calc-hero">
+    <div class="container calc-hero-inner">
+      <span class="eyebrow">계산기 · 기기 · 구독 총비용</span>
+      <h1>기기·구독 총 유지비 비교 계산기</h1>
+      <p class="lead">A안과 B안을 나란히 넣고 1~5년 총비용을 비교합니다. 초기 기기값, 월 구독·렌탈료, 소모품 가격과 교체 주기까지 반영해 총비용·월평균·차액과 어느 쪽이 얼마나 유리한지 한 줄로 정리합니다.</p>
+    </div>
+  </section>
+
+  <div class="container calc-wrap">
+    <div class="calc-shell">
+      <nav class="breadcrumb" aria-label="위치 경로">
+        <a href="../index.html">홈</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">계산기 · 기기·구독 총 유지비 비교</span>
+      </nav>
+
+      <div class="calc-grid">
+        <div class="calc-card">
+          <h2>비교할 두 안 입력</h2>
+          <p class="calc-sub">처음 살 때 기본 소모품(필터 등)이 포함된다고 보고, 사용 기간 안에 교체 주기가 돌아온 횟수만큼 소모품값을 더합니다.</p>
+
+          <div class="preset-row" role="group" aria-label="예시 프리셋">
+            <button type="button" class="preset-btn is-on" data-preset="air" data-note="2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)">공기청정기 · 리유저블 vs V2 필터</button>
+            <button type="button" class="preset-btn" data-preset="ai" data-note="2026년 12월 공식 요금 기준 · 3년 · Google AI Pro 연 290,000원(월 환산 24,167원) vs 월 29,000원">AI 툴 · 연 결제 vs 월 결제</button>
+          </div>
+          <p class="hint" id="c-preset-note" style="margin:-8px 0 16px">2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)</p>
+
+          <div class="field">
+            <span class="label" id="c-years-label">사용 기간</span>
+            <div class="seg" role="group" aria-labelledby="c-years-label">
+              <button type="button" data-years="1" aria-pressed="false">1년</button>
+              <button type="button" data-years="2" aria-pressed="false">2년</button>
+              <button type="button" data-years="3" aria-pressed="false">3년</button>
+              <button type="button" data-years="4" aria-pressed="false">4년</button>
+              <button type="button" data-years="5" aria-pressed="true">5년</button>
+            </div>
+          </div>
+
+          <div class="calc-group">
+            <h3 class="calc-group-title"><span class="tag">A</span>A안</h3>
+            <div class="field">
+              <label for="a-name">이름 (선택)</label>
+              <input id="a-name" type="text" maxlength="30" value="삼성 리유저블 100㎡">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="a-init">초기 기기값 (원)</label>
+                <input id="a-init" type="number" inputmode="numeric" min="0" step="10000" value="1899000">
+              </div>
+              <div class="field">
+                <label for="a-monthly">월 구독·렌탈료 (원)</label>
+                <input id="a-monthly" type="number" inputmode="numeric" min="0" step="1000" value="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="a-consumable">소모품 가격 (1회, 원)</label>
+                <input id="a-consumable" type="number" inputmode="numeric" min="0" step="1000" value="0">
+              </div>
+              <div class="field">
+                <label for="a-cycle">교체 주기 (개월)</label>
+                <input id="a-cycle" type="number" inputmode="numeric" min="1" step="1" value="12">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-group b">
+            <h3 class="calc-group-title"><span class="tag">B</span>B안</h3>
+            <div class="field">
+              <label for="b-name">이름 (선택)</label>
+              <input id="b-name" type="text" maxlength="30" value="LG 360 플러스 100㎡ + V2 필터">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="b-init">초기 기기값 (원)</label>
+                <input id="b-init" type="number" inputmode="numeric" min="0" step="10000" value="1378000">
+              </div>
+              <div class="field">
+                <label for="b-monthly">월 구독·렌탈료 (원)</label>
+                <input id="b-monthly" type="number" inputmode="numeric" min="0" step="1000" value="0">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="b-consumable">소모품 가격 (1회, 원)</label>
+                <input id="b-consumable" type="number" inputmode="numeric" min="0" step="1000" value="178000">
+              </div>
+              <div class="field">
+                <label for="b-cycle">교체 주기 (개월)</label>
+                <input id="b-cycle" type="number" inputmode="numeric" min="1" step="1" value="12">
+              </div>
+            </div>
+          </div>
+          <p class="hint">구독·렌탈을 고를 때는 초기 기기값을 0원으로 두고 월 렌탈료를 넣으세요. 소모품이 구독료에 포함이면 소모품 가격을 0원으로 두면 됩니다.</p>
+        </div>
+
+        <aside class="calc-result" aria-live="polite">
+          <p class="res-kicker" id="c-out-kicker">결론 · 60개월(5년) 기준</p>
+          <p class="res-main" id="c-out-main">191,000원 저렴</p>
+          <p class="res-note" id="c-out-note">A안 쪽이 더 쌉니다</p>
+
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-top"><strong id="c-bar-a-label">A안</strong><span id="c-bar-a-total">1,899,000원</span></div>
+              <div class="bar-track"><div class="bar-fill" id="c-bar-a" style="width:90.9%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-top"><strong id="c-bar-b-label">B안</strong><span id="c-bar-b-total">2,090,000원</span></div>
+              <div class="bar-track"><div class="bar-fill b" id="c-bar-b" style="width:100%"></div></div>
+            </div>
+          </div>
+
+          <ul class="res-list">
+            <li class="res-row"><span class="k">사용 기간</span><span class="v" id="c-out-period">60개월 (5년)</span></li>
+            <li class="res-row is-total"><span class="k">A안 총비용</span><span class="v" id="c-a-total">1,899,000원</span></li>
+            <li class="res-row"><span class="k">A안 월평균 환산</span><span class="v" id="c-a-avg">31,650원</span></li>
+            <li class="res-row is-total"><span class="k">B안 총비용</span><span class="v" id="c-b-total">2,090,000원</span></li>
+            <li class="res-row"><span class="k">B안 월평균 환산</span><span class="v" id="c-b-avg">34,833원</span></li>
+            <li class="res-row"><span class="k">차액 (총비용 기준)</span><span class="v" id="c-diff">191,000원</span></li>
+          </ul>
+
+          <p class="verdict" id="c-verdict">A안 쪽이 60개월 동안 총 191,000원 적게 듭니다. 월평균으로는 3,183원 차이입니다.</p>
+          <p class="res-note" id="c-breakdown">A안: 기기 1,899,000원 + 구독 0원 + 소모품 0원(0회) · B안: 기기 1,378,000원 + 구독 0원 + 소모품 712,000원(4회)</p>
+        </aside>
+      </div>
+
+      <p class="calc-disclaimer">모의 계산 참고용이며 실제 세액·위약금·수당은 기관·약관·개별 조건에 따라 달라질 수 있습니다. 가격·요금은 바뀔 수 있고, 설치비·배송비·할인·부가세 유무는 따로 확인하세요.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>스펙인사이트</strong>
+      <p>AI 툴과 SaaS, IT 기기·가전의 스펙과 비용을 비교하는 온라인 매거진.</p>
+    </div>
+    <nav aria-label="사이트 안내">
+      <a href="total-cost-compare-calc.html">계산기</a>
+      <a href="../about.html">사이트 소개</a>
+      <a href="../contact.html">광고·제휴 문의</a>
+      <a href="../privacy.html">개인정보·쿠키 처리방침</a>
+      <a href="../sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="footer-contact">광고·제휴 문의: <a href="mailto:effective0209@gmail.com">effective0209@gmail.com</a></p>
+    <p class="footer-disclosure">이 사이트는 제휴 링크 및 광고(Google AdSense 등)를 통해 수수료를 받을 수 있으며, 해당 수익은 콘텐츠 제작과 운영에 사용됩니다. 제휴 링크를 이용하면 제휴사가 쿠키를 사용할 수 있습니다. © 2026 스펙인사이트. All rights reserved.</p>
+    <p class="footer-disclaimer">본 사이트의 콘텐츠는 일반적인 정보 제공을 목적으로 하며 법률·세무·의료·보험·투자 자문이 아닙니다. 제품 사양·요금은 변경될 수 있으니 최종 내용은 공식 안내를 확인하시기 바랍니다.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) { var v = parseFloat(el.value); return isFinite(v) ? v : 0; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var wonShort = function (n) { return Math.round(n).toLocaleString('ko-KR'); };
+
+  var years = 5;
+  var yearBtns = Array.prototype.slice.call(document.querySelectorAll('[data-years]'));
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+
+  var PRESETS = {
+    air: {
+      years: 5,
+      a: { name: '삼성 리유저블 100㎡', init: 1899000, monthly: 0, consumable: 0, cycle: 12 },
+      b: { name: 'LG 360 플러스 100㎡ + V2 필터', init: 1378000, monthly: 0, consumable: 178000, cycle: 12 }
+    },
+    ai: {
+      years: 3,
+      a: { name: 'Google AI Pro 연 결제(월 환산)', init: 0, monthly: 24167, consumable: 0, cycle: 12 },
+      b: { name: 'Google AI Pro 월 결제', init: 0, monthly: 29000, consumable: 0, cycle: 12 }
+    }
+  };
+
+  function side(prefix, months) {
+    var init = Math.max(0, num($(prefix + '-init')));
+    var monthly = Math.max(0, num($(prefix + '-monthly')));
+    var consumable = Math.max(0, num($(prefix + '-consumable')));
+    var cycle = Math.max(1, Math.floor(num($(prefix + '-cycle')) || 1));
+    var replacements = consumable > 0 ? Math.max(0, Math.floor((months - 1) / cycle)) : 0;
+    var monthlyTotal = monthly * months;
+    var consumableTotal = consumable * replacements;
+    var total = init + monthlyTotal + consumableTotal;
+    return {
+      name: ($(prefix + '-name').value || '').trim() || (prefix.toUpperCase() + '안'),
+      label: prefix.toUpperCase() + '안',
+      init: init, monthly: monthly, monthlyTotal: monthlyTotal,
+      consumable: consumable, cycle: cycle, replacements: replacements, consumableTotal: consumableTotal,
+      total: total, avg: total / months
+    };
+  }
+
+  function calc() {
+    var months = years * 12;
+    var a = side('a', months);
+    var b = side('b', months);
+    var diff = a.total - b.total;
+    var absDiff = Math.abs(diff);
+    var maxTotal = Math.max(a.total, b.total, 1);
+
+    $('c-out-kicker').textContent = '결론 · ' + months + '개월(' + years + '년) 기준';
+    $('c-out-period').textContent = months + '개월 (' + years + '년)';
+    $('c-a-total').textContent = won(a.total);
+    $('c-a-avg').textContent = won(a.avg);
+    $('c-b-total').textContent = won(b.total);
+    $('c-b-avg').textContent = won(b.avg);
+    $('c-diff').textContent = won(absDiff);
+
+    $('c-bar-a-label').textContent = a.label + ' · ' + a.name;
+    $('c-bar-b-label').textContent = b.label + ' · ' + b.name;
+    $('c-bar-a-total').textContent = won(a.total);
+    $('c-bar-b-total').textContent = won(b.total);
+    $('c-bar-a').style.width = Math.max(1.5, a.total / maxTotal * 100) + '%';
+    $('c-bar-b').style.width = Math.max(1.5, b.total / maxTotal * 100) + '%';
+
+    $('c-breakdown').textContent =
+      'A안: 기기 ' + won(a.init) + ' + 구독 ' + won(a.monthlyTotal) + ' + 소모품 ' + won(a.consumableTotal) + '(' + a.replacements + '회) · ' +
+      'B안: 기기 ' + won(b.init) + ' + 구독 ' + won(b.monthlyTotal) + ' + 소모품 ' + won(b.consumableTotal) + '(' + b.replacements + '회)';
+
+    var verdictEl = $('c-verdict');
+    if (Math.abs(diff) < 1) {
+      $('c-out-main').textContent = '차이 없음';
+      $('c-out-note').textContent = '두 안의 총비용이 같습니다';
+      verdictEl.className = 'verdict';
+      verdictEl.textContent = months + '개월 기준 두 안의 총비용이 ' + won(a.total) + '으로 같습니다.';
+    } else {
+      var winner = diff < 0 ? a : b;
+      var loser = diff < 0 ? b : a;
+      var monthDiff = absDiff / months;
+      $('c-out-main').textContent = wonShort(absDiff) + '원 저렴';
+      $('c-out-note').textContent = winner.label + '(' + winner.name + ') 쪽이 더 쌉니다 · 월 ' + won(monthDiff) + ' 차이';
+      verdictEl.className = 'verdict';
+      verdictEl.textContent = winner.label + '(' + winner.name + ') 쪽이 ' + months + '개월 동안 총 ' + won(absDiff) + ' 적게 듭니다(' + loser.label + ' 대비). 월평균으로는 ' + won(monthDiff) + ' 차이입니다.';
+    }
+  }
+
+  yearBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      years = parseFloat(btn.getAttribute('data-years')) || 3;
+      yearBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      calc();
+    });
+  });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = PRESETS[btn.getAttribute('data-preset')];
+      if (!p) return;
+      years = p.years;
+      yearBtns.forEach(function (b) { b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-years')) === years ? 'true' : 'false'); });
+      ['a', 'b'].forEach(function (k) {
+        $(k + '-name').value = p[k].name;
+        $(k + '-init').value = p[k].init;
+        $(k + '-monthly').value = p[k].monthly;
+        $(k + '-consumable').value = p[k].consumable;
+        $(k + '-cycle').value = p[k].cycle;
+      });
+      presetBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+      $('c-preset-note').textContent = btn.getAttribute('data-note') || '';
+      calc();
+    });
+  });
+
+  var inputs = ['a-name', 'a-init', 'a-monthly', 'a-consumable', 'a-cycle', 'b-name', 'b-init', 'b-monthly', 'b-consumable', 'b-cycle'];
+  inputs.forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      presetBtns.forEach(function (b) { b.classList.remove('is-on'); });
+      calc();
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
