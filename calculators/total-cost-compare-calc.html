@@ -316,24 +316,39 @@
     });
   });
 
-  presetBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var p = PRESETS[btn.getAttribute('data-preset')];
-      if (!p) return;
-      years = p.years;
-      yearBtns.forEach(function (b) { b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-years')) === years ? 'true' : 'false'); });
-      ['a', 'b'].forEach(function (k) {
-        $(k + '-name').value = p[k].name;
-        $(k + '-init').value = p[k].init;
-        $(k + '-monthly').value = p[k].monthly;
-        $(k + '-consumable').value = p[k].consumable;
-        $(k + '-cycle').value = p[k].cycle;
-      });
-      presetBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
-      $('c-preset-note').textContent = btn.getAttribute('data-note') || '';
-      calc();
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    var btn = null;
+    presetBtns.forEach(function (b) { if (b.getAttribute('data-preset') === key) btn = b; });
+    if (!p || !btn) return false;
+    years = p.years;
+    yearBtns.forEach(function (b) { b.setAttribute('aria-pressed', parseFloat(b.getAttribute('data-years')) === years ? 'true' : 'false'); });
+    ['a', 'b'].forEach(function (k) {
+      $(k + '-name').value = p[k].name;
+      $(k + '-init').value = p[k].init;
+      $(k + '-monthly').value = p[k].monthly;
+      $(k + '-consumable').value = p[k].consumable;
+      $(k + '-cycle').value = p[k].cycle;
     });
+    presetBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+    $('c-preset-note').textContent = btn.getAttribute('data-note') || '';
+    calc();
+    return true;
+  }
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
   });
+
+  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air (또는 #ai, #air) */
+  (function () {
+    var want = '';
+    try { want = (new URLSearchParams(location.search).get('preset') || '').toLowerCase(); } catch (e) { want = ''; }
+    if (!want) {
+      try { want = decodeURIComponent((location.hash || '').replace(/^#/, '')).toLowerCase(); } catch (e) { want = ''; }
+    }
+    if (want === 'air' || want === '공기청정기') applyPreset('air');
+    else if (want === 'ai' || want === 'ai툴' || want === 'aitool') applyPreset('ai');
+  })();
 
   var inputs = ['a-name', 'a-init', 'a-monthly', 'a-consumable', 'a-cycle', 'b-name', 'b-init', 'b-monthly', 'b-consumable', 'b-cycle'];
   inputs.forEach(function (id) {
