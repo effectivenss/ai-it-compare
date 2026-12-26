@@ -98,6 +98,7 @@
             <button type="button" class="preset-btn is-on" data-preset="air" data-note="2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)">공기청정기 · 리유저블 vs V2 필터</button>
             <button type="button" class="preset-btn" data-preset="ai" data-note="2026년 12월 공식 요금 기준 · 3년 · Google AI Pro 연 290,000원(월 환산 24,167원) vs 월 29,000원">AI 툴 · 연 결제 vs 월 결제</button>
             <button type="button" class="preset-btn" data-preset="robot" data-note="2026년 12월 26일 기준 · 5년 · 삼성 스팀 울트라 190만 7,000원 + 연 7만 9,600원 vs LG 로보킹 AI 올인원 199만 원 + 연 22만 2,000원">로봇청소기 · 삼성 vs LG</button>
+            <button type="button" class="preset-btn" data-preset="cloud" data-note="2026년 12월 26일 공식 요금 기준 · 5년 · 네이버 MYBOX 2TB 월 11,000원 vs 아이클라우드+ 2TB 월 14,000원 (연간 결제 없음)">클라우드 스토리지 · MYBOX 2TB vs 아이클라우드+ 2TB</button>
           </div>
           <p class="hint" id="c-preset-note" style="margin:-8px 0 16px">2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)</p>
 
@@ -249,6 +250,11 @@
       years: 5,
       a: { name: '삼성 스팀 울트라', init: 1907000, monthly: 0, consumable: 79600, cycle: 12 },
       b: { name: 'LG 로보킹 AI 올인원 프리스탠딩', init: 1990000, monthly: 0, consumable: 222000, cycle: 12 }
+    },
+    cloud: {
+      years: 5,
+      a: { name: '네이버 MYBOX 2TB', init: 0, monthly: 11000, consumable: 0, cycle: 12 },
+      b: { name: '아이클라우드+ 2TB', init: 0, monthly: 14000, consumable: 0, cycle: 12 }
     }
   };
 
@@ -345,7 +351,7 @@
     btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
   });
 
-  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air / ?preset=robot (또는 #ai, #air, #robot) */
+  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air / ?preset=robot / ?preset=cloud (또는 #ai, #air, #robot, #cloud) */
   (function () {
     var want = '';
     try { want = (new URLSearchParams(location.search).get('preset') || '').toLowerCase(); } catch (e) { want = ''; }
@@ -355,6 +361,7 @@
     if (want === 'air' || want === '공기청정기') applyPreset('air');
     else if (want === 'ai' || want === 'ai툴' || want === 'aitool') applyPreset('ai');
     else if (want === 'robot' || want === '로봇청소기' || want === '로봇') applyPreset('robot');
+    else if (want === 'cloud' || want === '클라우드' || want === '클라우드스토리지') applyPreset('cloud');
   })();
 
   var inputs = ['a-name', 'a-init', 'a-monthly', 'a-consumable', 'a-cycle', 'b-name', 'b-init', 'b-monthly', 'b-consumable', 'b-cycle'];
