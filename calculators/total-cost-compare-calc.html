@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>기기·구독 총 유지비 비교 계산기 (1~5년) | 스펙인사이트</title>
-  <meta name="description" content="A안과 B안의 초기 기기값, 월 구독·렌탈료, 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴 프리셋 포함.">
+  <meta name="description" content="A안과 B안의 초기 기기값, 월 구독·렌탈료, 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기 프리셋 포함.">
   <meta name="author" content="스펙인사이트 편집부">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://effectivenss.github.io/ai-it-compare/calculators/total-cost-compare-calc.html">
@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "기기·구독 총 유지비 비교 계산기",
-  "description": "A안과 B안의 초기 기기값, 월 구독·렌탈료, 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴 프리셋 포함.",
+  "description": "A안과 B안의 초기 기기값, 월 구독·렌탈료, 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기 프리셋 포함.",
   "url": "https://effectivenss.github.io/ai-it-compare/calculators/total-cost-compare-calc.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
@@ -97,6 +97,7 @@
           <div class="preset-row" role="group" aria-label="예시 프리셋">
             <button type="button" class="preset-btn is-on" data-preset="air" data-note="2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)">공기청정기 · 리유저블 vs V2 필터</button>
             <button type="button" class="preset-btn" data-preset="ai" data-note="2026년 12월 공식 요금 기준 · 3년 · Google AI Pro 연 290,000원(월 환산 24,167원) vs 월 29,000원">AI 툴 · 연 결제 vs 월 결제</button>
+            <button type="button" class="preset-btn" data-preset="robot" data-note="2026년 12월 26일 기준 · 5년 · 삼성 스팀 울트라 190만 7,000원 + 연 7만 9,600원 vs LG 로보킹 AI 올인원 199만 원 + 연 22만 2,000원">로봇청소기 · 삼성 vs LG</button>
           </div>
           <p class="hint" id="c-preset-note" style="margin:-8px 0 16px">2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)</p>
 
@@ -243,6 +244,11 @@
       years: 3,
       a: { name: 'Google AI Pro 연 결제(월 환산)', init: 0, monthly: 24167, consumable: 0, cycle: 12 },
       b: { name: 'Google AI Pro 월 결제', init: 0, monthly: 29000, consumable: 0, cycle: 12 }
+    },
+    robot: {
+      years: 5,
+      a: { name: '삼성 스팀 울트라', init: 1907000, monthly: 0, consumable: 79600, cycle: 12 },
+      b: { name: 'LG 로보킹 AI 올인원 프리스탠딩', init: 1990000, monthly: 0, consumable: 222000, cycle: 12 }
     }
   };
 
@@ -339,7 +345,7 @@
     btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
   });
 
-  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air (또는 #ai, #air) */
+  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air / ?preset=robot (또는 #ai, #air, #robot) */
   (function () {
     var want = '';
     try { want = (new URLSearchParams(location.search).get('preset') || '').toLowerCase(); } catch (e) { want = ''; }
@@ -348,6 +354,7 @@
     }
     if (want === 'air' || want === '공기청정기') applyPreset('air');
     else if (want === 'ai' || want === 'ai툴' || want === 'aitool') applyPreset('ai');
+    else if (want === 'robot' || want === '로봇청소기' || want === '로봇') applyPreset('robot');
   })();
 
   var inputs = ['a-name', 'a-init', 'a-monthly', 'a-consumable', 'a-cycle', 'b-name', 'b-init', 'b-monthly', 'b-consumable', 'b-cycle'];
