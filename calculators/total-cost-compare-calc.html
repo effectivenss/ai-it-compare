@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>기기·구독 총 유지비 비교 계산기 (1~5년) | 스펙인사이트</title>
-  <meta name="description" content="A안과 B안의 초기 기기값, 월 고정비(구독·렌탈·평균 전기요금 등), 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기·클라우드 스토리지·의류건조기 프리셋 포함.">
+  <meta name="description" content="A안과 B안의 초기 기기값, 월 고정비(구독·렌탈·평균 전기요금 등), 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기·클라우드 스토리지·의류건조기·프린터 프리셋 포함.">
   <meta name="author" content="스펙인사이트 편집부">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://bizlifenote.com/ai-it-compare/calculators/total-cost-compare-calc.html">
@@ -25,7 +25,7 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "기기·구독 총 유지비 비교 계산기",
-  "description": "A안과 B안의 초기 기기값, 월 고정비(구독·렌탈·평균 전기요금 등), 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기·클라우드 스토리지·의류건조기 프리셋 포함.",
+  "description": "A안과 B안의 초기 기기값, 월 고정비(구독·렌탈·평균 전기요금 등), 소모품 교체 비용을 넣으면 1~5년 총비용, 월평균 비용, 차액과 어느 쪽이 얼마나 유리한지 바로 계산합니다. 공기청정기·AI 툴·로봇청소기·클라우드 스토리지·의류건조기·프린터 프리셋 포함.",
   "url": "https://bizlifenote.com/ai-it-compare/calculators/total-cost-compare-calc.html",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Web",
@@ -108,6 +108,7 @@
             <button type="button" class="preset-btn" data-preset="robot" data-note="2026년 12월 26일 기준 · 5년 · 삼성 스팀 울트라 190만 7,000원 + 연 7만 9,600원 vs LG 로보킹 AI 올인원 199만 원 + 연 22만 2,000원">로봇청소기 · 삼성 vs LG</button>
             <button type="button" class="preset-btn" data-preset="cloud" data-note="2026년 12월 26일 공식 요금 기준 · 5년 · 네이버 MYBOX 2TB 월 11,000원 vs 아이클라우드+ 2TB 월 14,000원 (연간 결제 없음)">클라우드 스토리지 · MYBOX 2TB vs 아이클라우드+ 2TB</button>
             <button type="button" class="preset-btn" data-preset="dryer" data-note="2026년 12월 27일 공식몰 기준가 · 5년 · 주 3회 건조(연 156회)·2구간 257.6원/kWh → 월평균 전기요금 5,454.53원 vs 6,760.56원을 월 고정비에 넣은 프리셋">의류건조기 · LG 트롬 20kg vs 삼성 비스포크 AI 20kg</button>
+            <button type="button" class="preset-btn" data-preset="printer" data-note="2026년 12월 28일 삼성닷컴 기준가 · 5년 · 월 100장 흑백 → 장당 3.17원(INK-K610) vs 108원(MLT-K200S)을 월 고정비(316.67원 vs 10,800원)로 넣은 프리셋">프린터 · 무한잉크 vs 흑백 레이저</button>
           </div>
           <p class="hint" id="c-preset-note" style="margin:-8px 0 16px">2026년 12월 25일 삼성닷컴·LG닷컴 정가 기준 · 5년 · 1년마다 필터 교체(첫 필터 포함)</p>
 
@@ -269,6 +270,11 @@
       years: 5,
       a: { name: 'LG 트롬 오브제컬렉션 20kg (기준가)', init: 1990000, monthly: 5454.5254, consumable: 0, cycle: 12 },
       b: { name: '삼성 비스포크 AI 20kg (기준가)', init: 1999000, monthly: 6760.5574, consumable: 0, cycle: 12 }
+    },
+    printer: {
+      years: 5,
+      a: { name: '삼성 잉크젯 플러스S SL-T2273DW', init: 367000, monthly: 316.6667, consumable: 0, cycle: 12 },
+      b: { name: '삼성 흑백 레이저 SL-M2085W', init: 290000, monthly: 10800, consumable: 0, cycle: 12 }
     }
   };
 
@@ -365,7 +371,7 @@
     btn.addEventListener('click', function () { applyPreset(btn.getAttribute('data-preset')); });
   });
 
-  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air / ?preset=robot / ?preset=cloud / ?preset=dryer (또는 #ai, #air, #robot, #cloud, #dryer) */
+  /* URL로 프리셋 바로 적용: ?preset=ai / ?preset=air / ?preset=robot / ?preset=cloud / ?preset=dryer / ?preset=printer (또는 #ai, #air, #robot, #cloud, #dryer, #printer) */
   (function () {
     var want = '';
     try { want = (new URLSearchParams(location.search).get('preset') || '').toLowerCase(); } catch (e) { want = ''; }
@@ -377,6 +383,7 @@
     else if (want === 'robot' || want === '로봇청소기' || want === '로봇') applyPreset('robot');
     else if (want === 'cloud' || want === '클라우드' || want === '클라우드스토리지') applyPreset('cloud');
     else if (want === 'dryer' || want === '건조기' || want === '의류건조기') applyPreset('dryer');
+    else if (want === 'printer' || want === '프린터' || want === '복합기') applyPreset('printer');
   })();
 
   var inputs = ['a-name', 'a-init', 'a-monthly', 'a-consumable', 'a-cycle', 'b-name', 'b-init', 'b-monthly', 'b-consumable', 'b-cycle'];
