@@ -379,20 +379,17 @@
     $('icpr-breakdown').textContent = breakdown;
 
     var beText;
-    if (b.per > a.perBw) {
-      var bePages = (a.init - b.init) / (b.per - a.perBw);
+    var perDiff = b.per - a.perBw;
+    if (Math.abs(perDiff) < 1e-9) {
+      beText = Math.abs(a.init - b.init) < 1 ? '두 안의 장당 비용과 기기값이 같습니다' : '없음 (' + (a.init < b.init ? 'A안' : 'B안') + '이 항상 유리)';
+    } else {
+      var bePages = (a.init - b.init) / perDiff;
       if (bePages <= 0) {
-        beText = '없음 (A안이 항상 유리)';
+        beText = '없음 (' + (perDiff > 0 ? 'A안' : 'B안') + '이 항상 유리)';
       } else {
         var beMonth = bePages / months;
-        beText = Math.ceil(bePages).toLocaleString('ko-KR') + '장 (월 약 ' + (Math.round(beMonth * 10) / 10).toLocaleString('ko-KR') + '장)';
+        beText = Math.ceil(bePages - 1e-9).toLocaleString('ko-KR') + '장 (월 약 ' + (Math.round(beMonth * 10) / 10).toLocaleString('ko-KR') + '장)';
       }
-    } else if (a.perBw < b.per) {
-      beText = (a.init <= b.init) ? '없음 (A안이 항상 유리)' : '없음 (B안이 항상 유리)';
-    } else if (a.perBw > b.per) {
-      beText = (b.init <= a.init) ? '없음 (B안이 항상 유리)' : '없음 (A안이 항상 유리)';
-    } else {
-      beText = '두 안의 장당 비용이 같습니다';
     }
     $('icpr-breakeven').textContent = beText;
 
